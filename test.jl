@@ -61,22 +61,22 @@ function test_env(env, ac)
 end
 
 ## RCall
-using RCall
-@rimport plantecophys
-
-Tair = f_tair()
-PPFD = 1500*f_ppfd()
-data = [plantecophys.PhotosynEB(
-    VPD=nothing, RH=50, Tair=Tair[i], PPFD=PPFD[i]
-) |> rcopy for i in 1:24]
-
-df = vcat([rcopy(plantecophys.PhotosynEB(
-    VPD=nothing, RH=50, Tair=Tair[i], PPFD=PPFD[i]
-)) for i in 1:24]...)
-
-plot(0:23, df.GS; label="Ball-Berry")
-
-# Use GS to get better values
+# using RCall
+# @rimport plantecophys
+# 
+# Tair = f_tair()
+# PPFD = 1500*f_ppfd()
+# data = [plantecophys.PhotosynEB(
+#     VPD=nothing, RH=50, Tair=Tair[i], PPFD=PPFD[i]
+# ) |> rcopy for i in 1:24]
+# 
+# df = vcat([rcopy(plantecophys.PhotosynEB(
+#     VPD=nothing, RH=50, Tair=Tair[i], PPFD=PPFD[i]
+# )) for i in 1:24]...)
+# 
+# plot(0:23, df.GS; label="Ball-Berry")
+# 
+# # Use GS to get better values
 internal = InternalPhotosynParams()
 
 external_trajectory = [
@@ -148,22 +148,23 @@ end
 external = ExternalPhotosynParams(Tair=40., VPD=PlantEcoPhys_jl.RHtoVPD(50, 40), PPFD=1500.)
 @time PhotosynEB(internal, external, 0.2)
 
-# not exactly great... fix later
-E = 0. # mmol m-2 s-1
-err = Inf
-Tleaf = 0.
-for T in external.Tair .+ (-15:0.1:15)
-    internal.Tleaf = T
-    (_err, _E) = LeafEnergyBalance(internal, external, GS)
-    if abs(_err) < err
-        Tleaf = T
-        err = abs(_err)
-        E = _E
-    end
-end
-internal.Tleaf = Tleaf
-
-Am = photosyn(internal, external ,GS)
+# # ZS: Commenting out for now. Is GS supposed to be a scalar?
+# # not exactly great... fix later
+# E = 0. # mmol m-2 s-1
+# err = Inf
+# Tleaf = 0.
+# for T in external.Tair .+ (-15:0.1:15)
+#     internal.Tleaf = T
+#     (_err, _E) = LeafEnergyBalance(internal, external, GS)
+#     if abs(_err) < err
+#         Tleaf = T
+#         err = abs(_err)
+#         E = _E
+#     end
+# end
+# internal.Tleaf = Tleaf
+# 
+# Am = photosyn(internal, external ,GS)
 
 
 
