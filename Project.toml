@@ -1,19 +1,31 @@
 name = "Photosynthesis"
 uuid = "c3b0a238-3140-4b60-8fa4-bb4edc35a702"
-authors = ["Jackson Wagner <jackson.wagner-1@colorado.edu>"]
 version = "0.1.0"
+authors = ["Jackson Wagner <jackson.wagner-1@colorado.edu>"]
 
 [deps]
 CSV = "336ed68f-0bac-5ca0-87d4-7b16caf5d00b"
 CommonRLInterface = "d842c3ba-07a1-494f-bbec-f5741b0a3e98"
 DataFrames = "a93c6f00-e57d-5684-b7b6-d8193f3e46c0"
+Interpolations = "a98d9a8b-a2ab-59e6-89dd-64a1c18fca59"
+Optimization = "7f7a1694-90dd-40f0-9382-eb1efda571ba"
+OptimizationOptimJL = "36348300-93cb-4f02-beb5-3c3902f8871e"
 RCall = "6f49c342-dc21-5d91-9882-a32aef131414"
+RLAlgorithms = "346a53a9-6fe4-477e-bca6-f212bdefdafc"
 Reexport = "189a3867-3050-52da-a836-e630ba90ab69"
 StaticArrays = "90137ffa-7385-5640-81b9-e52037218182"
 Statistics = "10745b16-79ce-11e8-11f9-7d13ad32a3b2"
 Unitful = "1986cc42-f94f-5a68-af5c-568840ba703d"
 
+[sources]
+RLAlgorithms = {rev = "main", url = "https://github.com/the-one-and-only-jackson/RLAlgorithms.jl.git"}
+
 [compat]
 CSV = "0.10.15"
 DataFrames = "1.7.0"
+Interpolations = "0.16.2"
+Optimization = "5.1.0"
+OptimizationOptimJL = "0.4.8"
+RCall = "0.14.10"
+RLAlgorithms = "0.1.0"
 Unitful = "1.23.1"

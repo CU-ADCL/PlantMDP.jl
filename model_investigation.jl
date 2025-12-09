@@ -72,7 +72,7 @@ end
 lows = [20, 25, 30, 30, 25, 20]
 highs = [30, 35, 40, 35, 30]
 ppfds = [500, 500, 500, 500, 500] # + 100*rand(5)
-Tair = reduce(vcat, [f_tair(; high=highs[i], low1=lows[i], low2=lows[i+1]); for i in 1:length(highs)])
+Tair = reduce(vcat, [f_tair(; high=highs[i], low1=lows[i], low2=lows[i+1]) for i in 1:length(highs)])
 PPFD = reduce(vcat, [f_ppfd(; ppfd_max=x) for x in ppfds])
 VPD = PlantEcoPhys_jl.RHtoVPD.(50, Tair)
 
